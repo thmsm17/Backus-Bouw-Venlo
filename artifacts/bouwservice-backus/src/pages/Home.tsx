@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { 
   Menu, X, Phone, Mail, MapPin, Hammer, Ruler, 
   Wrench, Home as HomeIcon, ChevronRight, Star,
-  CheckCircle2, HardHat, ShieldCheck
+  CheckCircle2, HardHat, ShieldCheck, FileText, BadgeCheck
 } from "lucide-react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
@@ -32,6 +32,66 @@ const scrollToSection = (id: string) => {
 // ==========================================
 // COMPONENTS
 // ==========================================
+
+const AnimatedCounter = ({ end, duration = 2, suffix = "" }: { end: number, duration?: number, suffix?: string }) => {
+  const [count, setCount] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isVisible) return;
+    let start = 0;
+    const increment = end / (duration * 60);
+    const timer = setInterval(() => {
+      start += increment;
+      if (start >= end) {
+        setCount(end);
+        clearInterval(timer);
+      } else {
+        setCount(Math.ceil(start));
+      }
+    }, 1000 / 60);
+    return () => clearInterval(timer);
+  }, [end, duration, isVisible]);
+
+  return <span ref={ref}>{count}{suffix}</span>;
+};
+
+const MarqueeStrip = () => {
+  const items = [
+    "Vakmanschap", "Betrouwbaar", "Venlo & Omstreken", "10+ Jaar Ervaring", "Gratis Offerte", "Kwaliteitswerk"
+  ];
+  const doubledItems = [...items, ...items, ...items, ...items];
+  
+  return (
+    <div className="bg-card py-4 overflow-hidden relative flex border-y border-primary/20">
+      <div className="flex w-max animate-marquee items-center">
+        {doubledItems.map((item, i) => (
+          <div key={i} className="flex items-center gap-8 mx-8">
+            <span className="text-primary font-display tracking-widest uppercase font-medium whitespace-nowrap">
+              {item}
+            </span>
+            <div className="w-2 h-2 rotate-45 bg-primary" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -236,7 +296,7 @@ const AboutSection = () => {
                   <HardHat className="text-primary" size={24} />
                 </div>
                 <div>
-                  <h4 className="text-3xl font-display font-bold text-foreground">10+</h4>
+                  <h4 className="text-3xl font-display font-bold text-foreground"><AnimatedCounter end={10} suffix="+" /></h4>
                   <p className="text-sm text-muted-foreground">Jaar Ervaring</p>
                 </div>
               </div>
@@ -268,7 +328,7 @@ const AboutSection = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
               {[
-                "100+ Succesvolle projecten",
+                <span key="1"><AnimatedCounter end={100} suffix="+" /> Succesvolle projecten</span>,
                 "Transparante offertes",
                 "Persoonlijke begeleiding",
                 "Gecertificeerde vakmensen"
@@ -768,6 +828,178 @@ const Footer = () => {
   );
 };
 
+const ProcessSection = () => {
+  const steps = [
+    { num: "01", title: "Vrijblijvend Gesprek", desc: "We bespreken uw wensen en ideeën" },
+    { num: "02", title: "Offerte op Maat", desc: "Binnen 48 uur een gedetailleerde offerte" },
+    { num: "03", title: "Vakkundige Uitvoering", desc: "Ons team gaat aan de slag" },
+    { num: "04", title: "Perfecte Oplevering", desc: "Inclusief eindcontrole en garantie" }
+  ];
+
+  return (
+    <section className="py-24 md:py-32 bg-card relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-3xl mx-auto mb-20">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <h2 className="text-primary font-medium tracking-wider uppercase mb-3 flex items-center justify-center gap-2">
+              <span className="w-8 h-[1px] bg-primary"></span>
+              Hoe Werken Wij?
+              <span className="w-8 h-[1px] bg-primary"></span>
+            </h2>
+            <h3 className="text-4xl md:text-5xl font-display font-bold">
+              Van eerste contact tot oplevering
+            </h3>
+          </motion.div>
+        </div>
+
+        <div className="relative">
+          <div className="hidden md:block absolute top-1/2 left-0 w-full h-[1px] bg-white/10 -translate-y-1/2 z-0" />
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-4 relative z-10">
+            {steps.map((step, index) => (
+              <motion.div 
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="bg-card md:bg-transparent border md:border-none border-white/10 p-6 md:p-0 rounded-2xl md:rounded-none flex flex-col items-center text-center"
+              >
+                <div className="w-20 h-20 bg-background border border-primary/30 rounded-full flex items-center justify-center mb-6 shadow-[0_0_20px_-5px_rgba(245,158,11,0.2)]">
+                  <span className="text-3xl font-display font-bold text-primary">{step.num}</span>
+                </div>
+                <h4 className="text-xl font-bold text-foreground mb-2">{step.title}</h4>
+                <p className="text-muted-foreground font-light">{step.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const FAQSection = () => {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  const faqs = [
+    {
+      q: "Wat kost een verbouwing gemiddeld?",
+      a: "De kosten van een verbouwing hangen sterk af van de omvang en complexiteit van het project. Wij stellen altijd eerst een gratis en vrijblijvende offerte op, zodat u precies weet waar u aan toe bent. Neem contact op voor een persoonlijk gesprek."
+    },
+    {
+      q: "Hoe lang duurt een gemiddeld project?",
+      a: "Dit verschilt per type werk. Een eenvoudige klus zoals het plaatsen van een draagbalk is vaak binnen een dag klaar, terwijl een complete verbouwing meerdere weken in beslag kan nemen. We geven altijd vooraf een realistische planning."
+    },
+    {
+      q: "Werken jullie ook in de avonden of weekenden?",
+      a: "In overleg is dit mogelijk. We begrijpen dat veel klanten overdag werken en proberen altijd een oplossing te vinden die bij uw agenda past."
+    },
+    {
+      q: "Bieden jullie garantie op het werk?",
+      a: "Ja, wij staan achter ons werk en bieden garantie op de uitgevoerde werkzaamheden. De exacte garantievoorwaarden bespreken we bij de offerte."
+    },
+    {
+      q: "In welk gebied zijn jullie actief?",
+      a: "Wij zijn voornamelijk actief in Venlo en de directe omgeving, waaronder Blerick, Tegelen, Horst en omliggende gemeenten in Noord-Limburg."
+    }
+  ];
+
+  return (
+    <section className="py-24 md:py-32 bg-background">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <h2 className="text-primary font-medium tracking-wider uppercase mb-3 flex items-center justify-center gap-2">
+              <span className="w-8 h-[1px] bg-primary"></span>
+              Veelgestelde Vragen
+              <span className="w-8 h-[1px] bg-primary"></span>
+            </h2>
+            <h3 className="text-4xl md:text-5xl font-display font-bold">
+              Hebt u vragen?
+            </h3>
+          </motion.div>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="space-y-4"
+        >
+          {faqs.map((faq, i) => (
+            <div
+              key={i}
+              className={`bg-card border rounded-xl overflow-hidden transition-colors duration-300 ${openIndex === i ? "border-primary/50" : "border-white/10"}`}
+            >
+              <button
+                onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                className="w-full flex items-center justify-between px-6 py-5 text-left"
+              >
+                <span className="text-lg font-medium text-foreground pr-4">{faq.q}</span>
+                <ChevronRight
+                  size={20}
+                  className={`text-primary shrink-0 transition-transform duration-300 ${openIndex === i ? "rotate-90" : ""}`}
+                />
+              </button>
+              <div
+                className={`transition-all duration-300 ease-in-out overflow-hidden ${openIndex === i ? "max-h-48 opacity-100" : "max-h-0 opacity-0"}`}
+              >
+                <p className="px-6 pb-5 text-muted-foreground leading-relaxed">{faq.a}</p>
+              </div>
+            </div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+const TrustBar = () => {
+  const items = [
+    { text: "Google Reviews", icon: Star, suffix: "⭐⭐⭐⭐⭐" },
+    { text: "10+ Jaar Ervaring", icon: BadgeCheck },
+    { text: "Ingeschreven KvK", icon: FileText },
+    { text: "Gratis Offerte", icon: FileText },
+    { text: "Lokaal Bedrijf Venlo", icon: MapPin }
+  ];
+
+  return (
+    <div className="bg-white/5 py-8 border-y border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16">
+          {items.map((item, i) => (
+            <div key={i} className="flex items-center gap-3">
+              <item.icon className="text-primary" size={24} />
+              <span className="text-foreground font-medium whitespace-nowrap">
+                {item.text} {item.suffix && <span className="ml-1 tracking-widest">{item.suffix}</span>}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const FloatingCallButton = () => {
+  return (
+    <div className="fixed bottom-8 right-8 z-50">
+      <div className="absolute inset-0 rounded-full animate-pulse-ring pointer-events-none" />
+      <a 
+        href="tel:0618282410" 
+        className="relative flex items-center bg-primary text-primary-foreground rounded-full h-14 w-14 hover:w-[200px] shadow-xl hover:shadow-[0_0_20px_-5px_rgba(245,158,11,0.5)] transition-all duration-300 group overflow-hidden"
+      >
+        <div className="flex items-center justify-center h-14 w-14 shrink-0">
+          <Phone size={24} className="relative z-10" />
+        </div>
+        <span className="font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300 relative z-10 pr-6">
+          06 18282410
+        </span>
+      </a>
+    </div>
+  );
+};
+
 // ==========================================
 // MAIN PAGE
 // ==========================================
@@ -777,13 +1009,18 @@ export default function Home() {
       <Navbar />
       <main>
         <HeroSection />
+        <MarqueeStrip />
         <AboutSection />
         <ServicesSection />
+        <TrustBar />
         <ProjectsSection />
         <ReviewsSection />
+        <FAQSection />
+        <ProcessSection />
         <ContactSection />
       </main>
       <Footer />
+      <FloatingCallButton />
     </div>
   );
 }
