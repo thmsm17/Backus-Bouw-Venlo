@@ -1,0 +1,16 @@
+packages:
+  "framer-motion": "For premium scroll animations and page transitions"
+  "react-hook-form": "For form state management"
+  "@hookform/resolvers": "For form validation with Zod"
+  "zod": "For schema validation"
+  "clsx": "For conditional tailwind classes"
+  "tailwind-merge": "For conditional tailwind classes"
+
+images:
+  - path: "artifacts/bouwservice-backus/public/images/logo.png"
+    description: "Minimalist geometric premium logo for a construction company, gold house or building silhouette on transparent background"
+    aspect_ratio: "1:1"
+
+notes:
+  - The contact form submits are simulated and show a success toast, as this is a static showcase site.
+  - The color scheme forces a dark, premium aesthetic (charcoal and gold).

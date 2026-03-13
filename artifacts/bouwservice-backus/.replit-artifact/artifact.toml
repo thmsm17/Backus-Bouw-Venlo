@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Bouwservice Backus"
+version = "1.0.0"
+id = "artifacts/bouwservice-backus"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 24079
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/bouwservice-backus run dev"
+
+[services.env]
+PORT = "24079"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/bouwservice-backus", "run", "build"]
+publicDir = "artifacts/bouwservice-backus/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
