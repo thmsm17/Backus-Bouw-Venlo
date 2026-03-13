@@ -97,7 +97,7 @@ const Navbar = () => {
               onClick={() => scrollToSection("contact")}
               className="ml-4 px-6 py-2.5 rounded-full font-semibold bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-[0_0_20px_-5px_rgba(245,158,11,0.5)] transition-all duration-300 transform hover:-translate-y-0.5"
             >
-              06-12345678
+              0618282410
             </button>
           </nav>
 
@@ -133,7 +133,7 @@ const Navbar = () => {
             }}
             className="w-full mt-4 px-6 py-3 rounded-lg font-bold bg-primary text-primary-foreground flex items-center justify-center gap-2"
           >
-            <Phone size={18} /> Bel Nu: 06-12345678
+            <Phone size={18} /> Bel Nu: 0618282410
           </button>
         </div>
       )}
@@ -301,7 +301,7 @@ const ServicesSection = () => {
     { icon: Ruler, title: "Draagbalken plaatsen", desc: "Veilig en vakkundig plaatsen van stalen draagbalken voor open ruimtes." },
     { icon: Wrench, title: "Renovatie", desc: "Moderniseer uw verouderde pand en verhoog de waarde en het wooncomfort." },
     { icon: ShieldCheck, title: "Muren uitbreken", desc: "Verantwoord verwijderen van draagmuren inclusief constructieberekeningen." },
-    { icon: HardHat, title: "Timmerwerk", desc: "Maatwerk timmeroplossingen, van kozijnen tot complete dakconstructies." },
+    { icon: HardHat, title: "Timmerwerk", desc: "Maatwerk timmerwerk voor de bouw: dakconstructies, vloeren, balken en andere houtconstructies (geen deuren, ramen of kozijnen)." },
   ];
 
   return (
@@ -606,7 +606,7 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <h4 className="text-sm text-muted-foreground uppercase tracking-wider mb-1">Bel Ons Direct</h4>
-                  <p className="text-2xl font-bold text-foreground">06-12345678</p>
+                  <p className="text-2xl font-bold text-foreground">0618282410</p>
                 </div>
               </div>
               
@@ -752,8 +752,7 @@ const Footer = () => {
           <div>
             <h4 className="text-foreground font-bold mb-6 uppercase tracking-wider text-sm">Bedrijfsgegevens</h4>
             <ul className="space-y-4 text-muted-foreground">
-              <li>KVK: 12345678</li>
-              <li>BTW: NL123456789B01</li>
+              <li>KvK: 72343125</li>
               <li>Venlo, Nederland</li>
             </ul>
           </div>
