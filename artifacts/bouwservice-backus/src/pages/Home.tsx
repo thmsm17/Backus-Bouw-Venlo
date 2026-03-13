@@ -126,20 +126,15 @@ const Navbar = () => {
             className="flex items-center gap-3 cursor-pointer group"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           >
-            <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-              <img 
-                src={`${import.meta.env.BASE_URL}images/logo.png`} 
-                alt="Bouwservice Backus Logo" 
-                className="w-7 h-7 object-contain"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                  e.currentTarget.parentElement!.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>';
-                }}
-              />
+            <div className="w-11 h-11 rounded-xl bg-primary flex items-center justify-center shadow-[0_0_16px_-2px_rgba(245,158,11,0.6)] group-hover:shadow-[0_0_24px_-2px_rgba(245,158,11,0.8)] transition-all duration-300">
+              <HardHat size={22} className="text-black" />
             </div>
-            <span className="text-xl font-display font-bold tracking-wide text-foreground">
-              Bouwservice <span className="text-primary">Backus</span>
-            </span>
+            <div className="flex flex-col leading-tight">
+              <span className="text-[11px] font-medium tracking-[0.2em] uppercase text-primary/80">Venlo</span>
+              <span className="text-xl font-display font-bold tracking-wide text-white">
+                Bouwservice <span className="text-primary">Backus</span>
+              </span>
+            </div>
           </div>
 
           {/* Desktop Nav */}
@@ -153,12 +148,13 @@ const Navbar = () => {
                 {link.name}
               </button>
             ))}
-            <button 
-              onClick={() => scrollToSection("contact")}
-              className="ml-4 px-6 py-2.5 rounded-full font-semibold bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-[0_0_20px_-5px_rgba(245,158,11,0.5)] transition-all duration-300 transform hover:-translate-y-0.5"
+            <a 
+              href="tel:0618282410"
+              className="ml-4 px-6 py-2.5 rounded-full font-semibold bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-[0_0_20px_-5px_rgba(245,158,11,0.5)] transition-all duration-300 transform hover:-translate-y-0.5 flex items-center gap-2"
             >
-              0618282410
-            </button>
+              <Phone size={16} />
+              Bel ons
+            </a>
           </nav>
 
           {/* Mobile Menu Toggle */}
@@ -776,17 +772,15 @@ const Footer = () => {
           
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
-                <img 
-                  src={`${import.meta.env.BASE_URL}images/logo.png`} 
-                  alt="Logo" 
-                  className="w-6 h-6 object-contain brightness-0"
-                  onError={(e) => e.currentTarget.style.display = 'none'}
-                />
+              <div className="w-11 h-11 rounded-xl bg-primary flex items-center justify-center shadow-[0_0_16px_-2px_rgba(245,158,11,0.4)]">
+                <HardHat size={22} className="text-black" />
               </div>
-              <span className="text-2xl font-display font-bold text-foreground">
-                Bouwservice <span className="text-primary">Backus</span>
-              </span>
+              <div className="flex flex-col leading-tight">
+                <span className="text-[11px] font-medium tracking-[0.2em] uppercase text-primary/80">Venlo</span>
+                <span className="text-xl font-display font-bold tracking-wide text-foreground">
+                  Bouwservice <span className="text-primary">Backus</span>
+                </span>
+              </div>
             </div>
             <p className="text-muted-foreground max-w-sm font-light leading-relaxed">
               Uw professionele partner voor al uw bouw-, verbouw- en renovatieprojecten in Venlo en omstreken. Vakmanschap waar u op kunt bouwen.
