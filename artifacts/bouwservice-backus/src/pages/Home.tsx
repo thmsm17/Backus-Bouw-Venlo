@@ -203,7 +203,7 @@ const HeroSection = () => {
       {/* hero background dark construction site */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url('https://pixabay.com/get/gc7ea2ae9eec4c813f489fbd94337a2bfa37ab95ced1032c2d31e8cbf57c3d1aba7bb46a6527e6c1ada52b80b15281cb31e3b0736ba48a16185b722bcb9145d66_1280.jpg')` }}
+        style={{ backgroundImage: `url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=80')` }}
       />
       <div className="absolute inset-0 bg-background/80 mix-blend-multiply" />
       <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
@@ -267,7 +267,7 @@ const AboutSection = () => {
             {/* about section contractor portrait */}
             <div className="relative rounded-2xl overflow-hidden aspect-[4/5] md:aspect-[3/4] glow-primary">
               <img 
-                src="https://pixabay.com/get/ga238e2dbb76369ee11e2dcc3cc8be42b5da4d41dc9533b57a930472d69ffe5c440868e5030eb829b625d85c5168d9ca7c95c6519b922dc864951ae5f0e21e75c_1280.jpg" 
+                src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80" 
                 alt="Roy Backus - Aannemer" 
                 className="w-full h-full object-cover"
               />
